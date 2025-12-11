@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 25px;
+            justify-content: center;
+        }
+
+        .left-panel, .right-panel {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .flight-section, .budget-section {
+            background: #eef5ff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #007bff;
+            margin-bottom: 20px;
+        }
+
+        h2, h3, h4 {
+            color: #2c3e50;
+        }
+
+        .budget-item, .place-section {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .hotel-options input {
+            margin-right: 5px;
+        }
+
+        .price-display {
+            font-weight: bold;
+            color: #0056b3;
+            font-size: 18px;
+        }
+
+        .error-message {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-panel, .right-panel {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('dashboard') }}">
+        <button>Go to Dashboard</button>
+    </a>
+    <div class="container">
+        <div class="left-panel">
+            <div class="budget-section">
+                <h2>Estimated Budget (Per Person)</h2>
+                <div class="budget-item">
+                    <h4>Accommodation:</h4>
+                    <p>₹{{ min_accommodation_cost }} - ₹{{ max_accommodation_cost }}</p>
+                </div>
+                <div class="budget-item">
+                    <h4>Travel:</h4>
+                    {% if journey_price and return_price %}
+                        <p>Total Travel: ₹{{ journey_price + return_price }}</p>
+                    {% else %}
+                        <p>Flight prices not available</p>
+                    {% endif %}
+                </div>
+            </div>
+            <h2>Trip Summary</h2>
+            {% for place in places %}
+                <div class="place-section">
+                    <h4>{{ place }}</h4>
+                    <h5>Tourist Attractions:</h5>
+                    <ul>
+                        {% for attraction in tourist_attractions[place] %}
+                            <li>{{ attraction }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="right-panel">
+            <form method="POST">
+                <h2>Hotel Accommodation</h2>
+                <div class="hotel-options">
+                    <label>
+                        <input type="radio" name="hotel_range" value="1k-2k" {% if selected_range == "1k-2k" %}checked{% endif %}> 1k-2k
+                        <input type="radio" name="hotel_range" value="2k-3k" {% if selected_range == "2k-3k" %}checked{% endif %}> 2k-3k
+                        <input type="radio" name="hotel_range" value="3k-4k" {% if selected_range == "3k-4k" %}checked{% endif %}> 3k-4k
+                        <input type="radio" name="hotel_range" value="4k-5k" {% if selected_range == "4k-5k" %}checked{% endif %}> 4k-5k
+                    </label>
+                </div>
+                <div>
+                    <label for="num_days">Number of Days:</label>
+                    <input type="number" id="num_days" name="num_days" min="1" value="{{ num_days }}" required>
+                </div>
+                <h2>Flight Options</h2>
+                {% if message %}
+                    <p class="error-message">{{ message }}</p>
+                {% endif %}
+                <div class="flight-section">
+                    <h3>Journey Flight</h3>
+                    <label>Origin City:<input type="text" name="journey_origin" value="{{ journey_origin }}" required></label>
+                    <label>Destination City:<input type="text" name="journey_destination" value="{{ journey_destination }}" required></label>
+                    <label>Journey Date:<input type="date" name="journey_date" value="{{ journey_date }}" required></label>
+                </div>
+                <div class="flight-section">
+                    <h3>Return Flight</h3>
+                    <label>Origin City:<input type="text" name="return_origin" value="{{ return_origin }}" required></label>
+                    <label>Destination City:<input type="text" name="return_destination" value="{{ return_destination }}" required></label>
+                    <label>Return Date:<input type="date" name="return_date" value="{{ return_date }}" required></label>
+                </div>
+                <button type="submit">Save Trip Details</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-5 fade-in">
+        <h1 class="display-4 animate-character">About Us</h1>
+        <p class="lead slide-in">At TripSync, we believe that travel isn’t just a getaway—it’s a way of life! Our mission is to help passionate travelers turn their dreams into reality by offering a seamless way to plan, organize, and track their bucket-list journeys.</p>
+    
+        <p class="lead slide-in">Why We Started:<br>
+        As travel enthusiasts ourselves, we struggled to find a dedicated platform that not only allowed us to list our dream destinations but also helped us create structured travel plans with budget and itinerary insights. So, we built [Your Platform Name]—a space where travel planning meets passion and adventure.
+        </p><br>
+
+        <p class="lead slide-in">✨ Our Vision: To empower every traveler to experience the world without limits, whether it’s a once-in-a-lifetime expedition or a quick weekend escape.
+        </p>
+
+        <p class="lead slide-in">✨ Our Mission: To make travel accessible, exciting, and well-organized for every explorer out there! Join us in making travel a lifestyle, not just a plan! 
+        </p>
+
+        <p class="lead slide-in">🔍 What We Offer:</p>
+        <p>✅ Bucket List Planner – Add destinations and track progress<br>
+        ✅ Smart Travel Suggestions – Get recommendations based on seasons & trends<br>
+        ✅ Budget & Itinerary Generator – Plan costs, accommodations, and travel routes<br>
+        ✅ Community & Inspiration – Discover stories from fellow travelers</p>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-4 fade-in-left">
+            <img src="{{ url_for('static', filename='images/1.jpg') }}" class="img-fluid rounded shadow" alt="Our Team">
+            <h3 class="mt-3"></h3>
+            <p></p>
+        </div>
+        <div class="col-md-4 fade-in-up">
+            <img src="{{ url_for('static', filename='images/vision_board.jpg') }}" class="img-fluid rounded shadow" alt="Our Mission">
+            <h3 class="mt-3"></h3>
+            <p></p>
+        </div>
+        <div class="col-md-4 fade-in-right">
+            <img src="{{ url_for('static', filename='images/2.jpg') }}" class="img-fluid rounded shadow" alt="Our Vision">
+            <h3 class="mt-3"></h3>
+            <p></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

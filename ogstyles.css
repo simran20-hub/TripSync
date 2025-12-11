@@ -1,0 +1,128 @@
+.animate-character {
+    background-image: linear-gradient(
+        -225deg,
+        #231557 0%,
+        #44107a 29%,
+        #ff1361 67%,
+        #fff800 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes textclip {
+    to {
+        background-position: 200% center;
+    }
+}
+/*styles for bucketlist*/
+.list-group-item {
+    transition: background-color 0.3s;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* Dashboard Styling */
+.dashboard-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch; /* Ensures all grids are equal height */
+    gap: 20px;
+}
+
+.group-tile {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    width: 260px; /* Fixed width */
+    min-height: 180px; /* Fixed height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Makes sure content is evenly distributed */
+}
+
+.dashboard-container::before, 
+.dashboard-container::after {
+    display: none;
+}
+
+.group-tile h3 {
+    font-size: 18px;
+    color: #0056b3;
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    flex-grow: 1;
+}
+
+.group-tile ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+} 
+
+.group-tile li {
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+    padding: 5px 0;
+}
+
+.group-link {
+    display: inline-block;
+    margin-top: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #007bff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: rgba(0, 123, 255, 0.08);
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}/* Click for Details Link */
+
+.group-link:hover {
+    color: #fff;
+    background-color: #007bff;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #222;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin-bottom: 25px;
+}   /* Header Styling */
+

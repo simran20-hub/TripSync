@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-5 fade-in">
+        <h1 class="display-4 animate-character">Welcome to TripSync</h1>
+        <p class="lead slide-in">Store & Plan Your Dream Destinations!</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 bounce-in">
+            <img src="{{ url_for('static', filename='images/greece.jpg') }}" class="img-fluid rounded shadow" alt="API Integration">
+            <h3 class="mt-3"></h3>
+            <p></p>
+        </div>
+        <div class="col-md-4 bounce-in-delay-1">
+            <img src="{{ url_for('static', filename='images/green_house(3).jpg') }}" class="img-fluid rounded shadow" alt="Security">
+            <h3 class="mt-3"></h3>
+            <p></p>
+        </div>
+        <div class="col-md-4 bounce-in-delay-2">
+            <img src="{{ url_for('static', filename='images/venice.jpg') }}" class="img-fluid rounded shadow" alt="Support">
+            <h3 class="mt-3"></h3>
+            <p></p>
+        </div>
+    </div>
+        <div class="text-center mb-5 fade-in">
+            <h2 class="display-4 animate-character">Welcome to TripSynvc – Where Travel Becomes a Ritual!</h2>
+            <p class="lead slide-in">Do you dream of exploring breathtaking destinations, immersing yourself in different cultures, and checking off every place on your bucket list? At TripSync, we help you plan, track, and fulfill your travel aspirations with ease.
+        
+                Whether you’re a wanderlust-driven explorer, a spontaneous traveler, or a meticulous planner, this platform is your ultimate travel companion! Start planning your next adventure today! 🚀
+                </p>
+        </div>
+    
+</div>
+{% endblock %}

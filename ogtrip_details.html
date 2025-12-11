@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Details</title>
+    <style>
+        /* Trip Details Page - Consistent Styling */
+        .container {
+            display: flex;
+            gap: 30px;
+            padding: 25px;
+        }
+
+        /* Left and Right Panel Styling */
+        .left-panel, .right-panel {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Left Panel (Flight Search & Inputs) */
+        .left-panel {
+            flex: 1;
+        }
+
+        /* Right Panel (Trip Budget & Details) */
+        .right-panel {
+            flex: 2;
+        }
+
+        /* Flight Section */
+        .flight-section {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #007bff;
+        }
+
+        /* Flight Input Fields */
+        .flight-inputs {
+            display: grid;
+            gap: 15px;
+        }
+
+        /* Price Display */
+        .price-display {
+            font-weight: bold;
+            color: #0056b3;
+            font-size: 18px;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Budget Section */
+        .budget-section {
+            background: #e9f5ff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #0056b3;
+        }
+
+        /* Budget Items */
+        .budget-details {
+            margin-top: 20px;   
+        }
+
+        .budget-item {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .budget-item h4 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* Buttons */
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('dashboard') }}">
+        <button style="padding: 10px 20px; font-size: 16px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Go to Dashboard
+        </button>
+    </a>
+    <div class="container">
+        <div class="left-panel">
+            <div class="budget-section">
+                <h2>Estimated Budget (Per Person)</h2>
+                <div class="budget-details">
+                    <div class="budget-item">
+                        <h4>Accommodation:</h4>
+                        <p>₹{{ min_accommodation_cost }} - ₹{{ max_accommodation_cost }}</p>
+                    </div>
+                    <div class="budget-item">
+                        <h4>Travel:</h4>
+                        {% if journey_price and return_price %}
+                            <p>Total Travel: ₹{{ journey_price + return_price }}</p>
+                        {% else %}
+                            <p>Flight prices not available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <h2>Trip Summary</h2>
+            <h3>Places in this group:</h3>
+            {% for place in places %}
+                <div class="place-section">
+                    <h4>{{ place }}</h4>
+                    <h5>Tourist Attractions:</h5>
+                    <ul>
+                        {% for attraction in tourist_attractions[place] %}
+                            <li>{{ attraction }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="right-panel">
+            <form method="POST">
+                <div class="top-right">
+                    <h2>Hotel Accommodation</h2>
+                    <div class="hotel-options">
+                            <label>
+                                <input type="radio" name="hotel_range" value="1k-2k" {% if selected_range == "1k-2k" %}checked{% endif %}> 1k-2k
+                                <input type="radio" name="hotel_range" value="2k-3k" {% if selected_range == "2k-3k" %}checked{% endif %}> 2k-3k
+                                <input type="radio" name="hotel_range" value="3k-4k" {% if selected_range == "3k-4k" %}checked{% endif %}> 3k-4k
+                                <input type="radio" name="hotel_range" value="4k-5k" {% if selected_range == "4k-5k" %}checked{% endif %}> 4k-5k
+                            </label>
+                    </div>
+                    <div class="days-input">
+                        <label for="num_days">Number of Days:</label>
+                        <input type="number" id="num_days" name="num_days" min="1" value="{{ num_days }}" required>
+                    </div>
+                </div>
+                
+                <div class="bottom-right">
+                    <h2>Flight Options</h2>
+                    {% if message %}
+                        <p class="error-message">{{ message }}</p>
+                    {% endif %}
+                    
+                    <div class="flight-section">
+                        <h3>Journey Flight</h3>
+                        <div class="flight-inputs">
+                            <div>
+                                <label for="journey_origin">Origin City:</label>
+                                <input type="text" id="journey_origin" name="journey_origin" value="{{ journey_origin }}" required>
+                            </div>
+                            <div>
+                                <label for="journey_destination">Destination City:</label>
+                                <input type="text" id="journey_destination" name="journey_destination" value="{{ journey_destination }}" required>
+                            </div>
+                            <div>
+                                <label for="journey_date">Journey Date:</label>
+                                <input type="date" id="journey_date" name="journey_date" value="{{ journey_date }}" required>
+                            </div>
+                        </div>
+                        <p>Average Price: 
+                            <span class="price-display">
+                                {% if return_price %}
+                                    ₹{{ "%.2f"|format(journey_price) }}
+                                {% else %}
+                                    {{ message }}
+                                {% endif %}
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="flight-section">
+                        <h3>Return Flight</h3>
+                        <div class="flight-inputs">
+                            <div>
+                                <label for="return_origin">Origin City:</label>
+                                <input type="text" id="return_origin" name="return_origin" value="{{ return_origin }}" required>
+                            </div>
+                            <div>
+                                <label for="return_destination">Destination City:</label>
+                                <input type="text" id="return_destination" name="return_destination" value="{{ return_destination }}" required>
+                            </div>
+                            <div>
+                                <label for="return_date">Return Date:</label>
+                                <input type="date" id="return_date" name="return_date" value="{{ return_date }}" required>
+                            </div>
+                        </div>
+                        <p>Average Price: 
+                            <span class="price-display">
+                                {% if return_price %}
+                                    ₹{{ "%.2f"|format(return_price) }}
+                                {% else %}
+                                    {{ message }}
+                                {% endif %}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                
+                <button type="submit" class="save-button">Save Trip Details</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

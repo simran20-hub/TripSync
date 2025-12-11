@@ -1,0 +1,65 @@
+.fade-in {
+    animation: fadeIn 1.5s;
+}
+
+.slide-in {
+    animation: slideIn 1s;
+}
+
+.bounce-in {
+    animation: bounceIn 1s;
+}
+
+.bounce-in-delay-1 {
+    animation: bounceIn 1s;
+    animation-delay: 0.2s;
+}
+
+.bounce-in-delay-2 {
+    animation: bounceIn 1s;
+    animation-delay: 0.4s;
+}
+
+.fade-in-left {
+    animation: fadeInLeft 1s;
+}
+
+.fade-in-right {
+    animation: fadeInRight 1s;
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInLeft {
+    from { transform: translateX(-50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInRight {
+    from { transform: translateX(50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

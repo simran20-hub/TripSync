@@ -1,0 +1,127 @@
+/* Gradient Text Effect */
+.animate-character {
+    background-image: linear-gradient(
+        -225deg,
+        #0d47a1 0%,
+        #1976d2 50%,
+        #64b5f6 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textclip 2s linear infinite;
+}
+
+@keyframes textclip {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Styles for Bucket List */
+.list-group-item {
+    transition: background-color 0.3s;
+}
+
+.list-group-item:hover {
+    background-color: #e3f2fd;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+/* Button Styling */
+.btn-primary {
+    background-color: #1565c0;
+    border-color: #1565c0;
+}
+
+.btn-danger {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+}
+
+/* Dashboard Styling */
+.dashboard-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; /* Added space between tiles */
+    align-items: stretch;
+    gap: 30px; /* Increased gap between tiles */
+    padding: 20px;
+}
+
+.group-tile {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    width: 270px; /* Slightly increased width */
+    min-height: 200px; /* Adjusted height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Heading Styling */
+h1 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0d47a1;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Places List Styling */
+.group-tile ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.group-tile li {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    padding: 5px 0;
+}
+
+/* Click for Details Link */
+.group-link {
+    display: inline-block;
+    margin-top: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0d47a1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: rgba(13, 71, 161, 0.08);
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.group-link:hover {
+    color: #fff;
+    background-color: #0d47a1;
+}
+
+/* Body Styling */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.dashboard-container {
+    flex-grow: 1;
+}
+
+
+

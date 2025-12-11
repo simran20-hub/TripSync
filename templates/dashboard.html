@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<br>
+<h1>Your Grouped Places</h1>
+    {% if grouped_places %}
+        <div>
+        {% for group in grouped_places %}
+            <a href="{{ url_for('trip_group_details', places=','.join(group)) }}" class="group-link">
+                <div class="group-tile">
+                    <strong>Group {{ loop.index }}</strong>
+                    <ul>
+                    {% for place in group %}
+                        <li>{{ place }}</li>
+                    {% endfor %}
+                    </ul>
+                    <small>Click for details</small>
+                </div>
+            </a>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p>No places to display.</p>
+    {% endif %}
+{% endblock %}
+
+
+<!--{% for place in group %}
+                    <li>{{ place.place }}</li>
+                {% endfor %}-->
