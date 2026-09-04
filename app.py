@@ -4,21 +4,15 @@ import requests
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from datetime import datetime
+from config import (ABSTRACT_API_KEY, DISTANCE_MATRIX_API_KEY, CLIENT_ID, CLIENT_SECRET, API_KEY, SECRET_KEY, SQLALCHEMY_DATABASE_URI)
 
 #initialize flask app
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'
+app.secret_key = SECRET_KEY
 
 # Configuration
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://username:password@hostname/database_name'  # Update with your MySQL credentials
+app.config['SQLALCHEMY_DATABASE_URI'] = SQLALCHEMY_DATABASE_URI  # Update with your MySQL credentials
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-# API KEYS HERE
-ABSTRACT_API_KEY = 'Your_api_key'  # Replace with your Abstract API key
-DISTANCE_MATRIX_API_KEY='Your_api_key'
-CLIENT_ID = "Your_api_key"
-CLIENT_SECRET = "Your_api_key"
-API_KEY = "Your_api_key"
 
 # Initialize SQLAlchemy
 db = SQLAlchemy(app)
